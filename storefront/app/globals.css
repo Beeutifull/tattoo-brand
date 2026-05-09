@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #0E0E0C;
+  --color-foreground: #F5F0E1;
+  --color-card: #161513;
+  --color-card-foreground: #F5F0E1;
+  --color-popover: #161513;
+  --color-popover-foreground: #F5F0E1;
+  --color-primary: #DAFF00;
+  --color-primary-foreground: #0E0E0C;
+  --color-secondary: #1c1b18;
+  --color-secondary-foreground: #F5F0E1;
+  --color-muted: #1c1b18;
+  --color-muted-foreground: #7A7A75;
+  --color-accent: #DAFF00;
+  --color-accent-foreground: #0E0E0C;
+  --color-destructive: #FF4500;
+  --color-border: #2A2A28;
+  --color-input: #2A2A28;
+  --color-ring: #DAFF00;
+  --color-sidebar: #0E0E0C;
+  --color-sidebar-foreground: #F5F0E1;
+  --color-sidebar-primary: #DAFF00;
+  --color-sidebar-primary-foreground: #0E0E0C;
+  --color-sidebar-accent: #161513;
+  --color-sidebar-accent-foreground: #F5F0E1;
+  --color-sidebar-border: #2A2A28;
+  --color-sidebar-ring: #DAFF00;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-heading: var(--font-anton), sans-serif;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
+
+/* Force-override the variables that shadcn/tailwind.css ships with default light values for. */
+:root,
+.dark {
+  --background: #0E0E0C;
+  --foreground: #F5F0E1;
+  --card: #161513;
+  --card-foreground: #F5F0E1;
+  --popover: #161513;
+  --popover-foreground: #F5F0E1;
+  --primary: #DAFF00;
+  --primary-foreground: #0E0E0C;
+  --secondary: #1c1b18;
+  --secondary-foreground: #F5F0E1;
+  --muted: #1c1b18;
+  --muted-foreground: #7A7A75;
+  --accent: #DAFF00;
+  --accent-foreground: #0E0E0C;
+  --destructive: #FF4500;
+  --border: #2A2A28;
+  --input: #2A2A28;
+  --ring: #DAFF00;
+  --radius: 0px;
+  --sidebar: #0E0E0C;
+  --sidebar-foreground: #F5F0E1;
+  --sidebar-primary: #DAFF00;
+  --sidebar-primary-foreground: #0E0E0C;
+  --sidebar-accent: #161513;
+  --sidebar-accent-foreground: #F5F0E1;
+  --sidebar-border: #2A2A28;
+  --sidebar-ring: #DAFF00;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    background: #0E0E0C;
+    color: #F5F0E1;
+    font-family: var(--font-inter), ui-sans-serif, system-ui;
+  }
+  body {
+    background: #0E0E0C;
+    color: #F5F0E1;
+  }
+  ::selection {
+    background: #DAFF00;
+    color: #0E0E0C;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
+  width: max-content;
+  display: flex;
+}
